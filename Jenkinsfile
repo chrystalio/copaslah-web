@@ -10,16 +10,10 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
-
         stage('Build & Push') {
             steps {
                 script {
-                    def siteUrl = env.SITE_URL ?: "https://copaslah.example"
+                    def siteUrl = env.SITE_URL ?: "https://copaslah.krisdev.my.id"
                     def dockerImage = docker.build(
                         "${IMAGE_NAME}:latest",
                         "--build-arg SITE_URL=${siteUrl} ."
