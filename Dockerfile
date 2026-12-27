@@ -7,7 +7,7 @@ RUN npm ci
 
 COPY . .
 
-ARG SITE_URL=https://copaslah.example
+ARG SITE_URL=https://copaslah.krisdev.my.id
 ENV SITE_URL=${SITE_URL}
 
 RUN npm run build
