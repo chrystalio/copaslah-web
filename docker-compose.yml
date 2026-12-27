@@ -1,0 +1,10 @@
+services:
+  copaslah-web:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-https://copaslah.example}
+    container_name: copaslah-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
