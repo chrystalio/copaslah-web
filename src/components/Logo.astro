@@ -1,0 +1,33 @@
+---
+import { getImage } from 'astro:assets';
+import logoLight from '../assets/brand/logo-light.png';
+import logoDark from '../assets/brand/logo-dark.png';
+
+interface Props {
+  class?: string;
+}
+
+const width = 360;
+const height = Math.round((width * logoLight.height) / logoLight.width);
+const [lightWebp, darkWebp, lightPng, darkPng] = await Promise.all([
+  getImage({ src: logoLight, format: 'webp', width }),
+  getImage({ src: logoDark, format: 'webp', width }),
+  getImage({ src: logoLight, format: 'png', width }),
+  getImage({ src: logoDark, format: 'png', width }),
+]);
+---
+
+<picture data-theme-picture>
+  <source data-for="dark" media="(prefers-color-scheme: dark)" srcset={darkWebp.src} type="image/webp" />
+  <source data-for="light" media="(prefers-color-scheme: light)" srcset={lightWebp.src} type="image/webp" />
+  <img
+    src={lightPng.src}
+    data-light-src={lightPng.src}
+    data-dark-src={darkPng.src}
+    width={width}
+    height={height}
+    alt="CopasLah"
+    class={Astro.props.class}
+    decoding="async"
+  />
+</picture>

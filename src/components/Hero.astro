@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import ButtonLink from './ButtonLink.astro';
+import ThemeShot from './ThemeShot.astro';
+import appIcon from '../assets/brand/app-icon.png';
+import menubarIcon from '../assets/brand/menubar.png';
+import { heroShots } from '../lib/screenshots';
+import { DOWNLOAD_URL, REPO_URL } from '../consts';
+---
+
+<section class="relative">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-12 md:grid-cols-2 md:gap-8 md:pb-20 md:pt-14 lg:gap-14 lg:px-8 lg:pb-24 lg:pt-20">
+    <div class="max-w-xl">
+      <p class="enter inline-flex items-center gap-2.5 text-sm font-medium tracking-wide text-ink-soft">
+        <span aria-hidden="true" class="h-1.5 w-6 rounded-full bg-coral"></span>
+        Just copy, lah.
+      </p>
+      <h1 class="enter mt-5 font-display text-[clamp(2.5rem,5vw,4rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-ink" style="--enter-delay: 60ms">
+        Your clipboard,{' '}<br />remembered.
+      </h1>
+      <p class="enter mt-5 max-w-[44ch] text-base leading-relaxed text-ink-soft sm:text-lg" style="--enter-delay: 120ms">
+        A tiny, 100% local clipboard manager for macOS. Text and images, searchable, one shortcut away.
+      </p>
+      <div class="enter mt-7 flex flex-wrap items-center gap-3" style="--enter-delay: 180ms">
+        <ButtonLink href={DOWNLOAD_URL}>Download for Mac</ButtonLink>
+        <ButtonLink href={REPO_URL} variant="secondary">View on GitHub</ButtonLink>
+      </div>
+    </div>
+
+    <div class="reveal mx-auto w-full max-w-[420px] md:mx-0">
+      <div class="enter mb-4 flex items-center gap-3" style="--enter-delay: 120ms">
+        <Image
+          src={appIcon}
+          width={88}
+          height={88}
+          format="webp"
+          alt="CopasLah app icon"
+          loading="eager"
+          class="size-11"
+        />
+        <div class="flex h-9 items-center gap-2 rounded-chip border border-line bg-paper-raised px-3">
+          <Image
+            src={menubarIcon}
+            width={32}
+            height={32}
+            format="webp"
+            alt="CopasLah menu bar glyph"
+            loading="eager"
+            class="size-4 theme-glyph"
+          />
+          <span class="font-sans text-xs text-ink-soft">Lives in your menu bar</span>
+        </div>
+      </div>
+      <div class="relative">
+        <div
+          aria-hidden="true"
+          class="absolute left-1/2 top-0 z-10 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border-l border-t border-line bg-paper-raised"
+        ></div>
+        <div class="overflow-hidden rounded-panel border border-line bg-paper-raised shadow-warm">
+          <ThemeShot
+            shots={heroShots}
+            alt="CopasLah popover showing a focused search bar and clipboard history with text entries and image thumbnails."
+            loading="eager"
+            fetchpriority="high"
+            imgClass="block h-auto w-full"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

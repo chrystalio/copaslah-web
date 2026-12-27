@@ -1,0 +1,49 @@
+---
+const steps = [
+  {
+    verb: 'Copy',
+    keys: ['⌘', 'C'],
+    description: 'Copy text or an image like you always do.',
+  },
+  {
+    verb: 'Summon',
+    keys: ['⌥', '⇧', 'V'],
+    description: 'Press ⌥⇧V or click the menu bar icon.',
+  },
+  {
+    verb: 'Paste',
+    keys: ['⌘', 'V'],
+    description: 'Pick an entry. It is back on your clipboard, ready for ⌘V.',
+  },
+];
+---
+
+<section aria-labelledby="how-it-works-heading" class="border-y border-line bg-paper-sunken">
+  <div class="mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-20 lg:px-8">
+    <h2 id="how-it-works-heading" class="reveal font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
+      How it works.
+    </h2>
+
+    <ol class="mt-8 grid gap-8 border-t border-line pt-8 md:grid-cols-3 md:gap-0">
+      {
+        steps.map(({ verb, keys, description }, index) => (
+          <li
+            class:list={[
+              'reveal border-line pt-6 md:border-l md:px-8 md:pt-0',
+              index === 0 && 'border-t-0 pt-0 md:border-l-0 md:pl-0',
+              index === 2 && 'md:pr-0',
+            ]}
+          >
+            <div class="mb-4 flex flex-wrap items-center gap-1.5" aria-hidden="true">
+              {keys.map((key) => (
+                <kbd class="kbd">{key}</kbd>
+              ))}
+            </div>
+            <h3 class="font-display text-2xl font-bold tracking-[-0.01em] text-ink">{verb}</h3>
+            <p class="mt-2 max-w-[28ch] text-ink-soft">{description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

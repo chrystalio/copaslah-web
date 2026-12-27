@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import ButtonLink from './ButtonLink.astro';
+import appIcon from '../assets/brand/app-icon.png';
+import menubarIcon from '../assets/brand/menubar.png';
+import { DOWNLOAD_URL, RELEASES_URL } from '../consts';
+---
+
+<section id="install" class="pb-16 md:pb-24">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+    <div class="reveal grid gap-10 rounded-panel border border-line bg-paper-raised p-6 sm:p-8 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-12 lg:p-12">
+      <div>
+        <h2 class="font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
+          Install in a minute.
+        </h2>
+
+        <ol class="mt-6 space-y-4">
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill border border-line font-mono text-xs text-ink-soft">
+              1
+            </span>
+            <p class="text-ink-soft">Download the latest DMG from GitHub Releases.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill border border-line font-mono text-xs text-ink-soft">
+              2
+            </span>
+            <p class="text-ink-soft">Drag CopasLah into Applications.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill border border-line font-mono text-xs text-ink-soft">
+              3
+            </span>
+            <p class="text-ink-soft">
+              First launch: open CopasLah, then go to{' '}
+              <strong class="font-medium text-ink">System Settings, Privacy &amp; Security</strong>
+              {' '}and click{' '}
+              <strong class="font-medium text-ink">Open Anyway</strong>. Local builds are ad-hoc signed, so macOS asks once.
+            </p>
+          </li>
+        </ol>
+
+        <p class="mt-6 text-sm text-ink-soft">macOS 14 or later. Apple Silicon. Free and open source.</p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <ButtonLink href={DOWNLOAD_URL}>Download for Mac</ButtonLink>
+          <ButtonLink href={RELEASES_URL} variant="secondary">Release notes</ButtonLink>
+        </div>
+      </div>
+
+      <div class="mx-auto flex max-w-xs flex-col items-center text-center">
+        <Image
+          src={appIcon}
+          width={352}
+          height={352}
+          format="webp"
+          alt="CopasLah app icon"
+          class="size-40 sm:size-44"
+        />
+        <div class="mt-5 inline-flex items-center gap-2 rounded-chip border border-line bg-paper-sunken px-3 py-2">
+          <Image
+            src={menubarIcon}
+            width={32}
+            height={32}
+            format="webp"
+            alt="CopasLah menu bar glyph"
+            class="size-4 theme-glyph"
+          />
+          <span class="font-mono text-xs text-ink-soft">Menu bar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

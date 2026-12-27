@@ -1,0 +1,40 @@
+---
+import type { ThemeShots } from '../lib/screenshots';
+
+interface Props {
+  shots: ThemeShots;
+  alt: string;
+  imgClass?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'sync' | 'auto';
+}
+
+const {
+  shots,
+  alt,
+  imgClass = 'block h-auto w-full',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  decoding = 'async',
+} = Astro.props;
+---
+
+<picture data-theme-picture>
+  <source data-for="dark" media="(prefers-color-scheme: dark)" type="image/avif" srcset={shots.dark.avif} />
+  <source data-for="light" media="(prefers-color-scheme: light)" type="image/avif" srcset={shots.light.avif} />
+  <source data-for="dark" media="(prefers-color-scheme: dark)" type="image/webp" srcset={shots.dark.webp} />
+  <source data-for="light" media="(prefers-color-scheme: light)" type="image/webp" srcset={shots.light.webp} />
+  <img
+    src={shots.light.fallback}
+    data-light-src={shots.light.fallback}
+    data-dark-src={shots.dark.fallback}
+    width={shots.light.width}
+    height={shots.light.height}
+    alt={alt}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding={decoding}
+    class={imgClass}
+  />
+</picture>

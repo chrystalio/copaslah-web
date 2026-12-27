@@ -1,0 +1,63 @@
+---
+import { REPO_URL } from '../consts';
+
+const facts = [
+  {
+    title: 'Zero permissions.',
+    body: 'No Accessibility, no Input Monitoring.',
+  },
+  {
+    title: 'Password manager aware.',
+    body: 'Ignores concealed and transient clipboard items so copied passwords stay out of history.',
+  },
+  {
+    title: 'Sandboxed.',
+    body: 'App Sandbox stays on. History lives inside the app container.',
+  },
+  {
+    title: 'Open source.',
+    body: 'MIT licensed. Every line is public on GitHub.',
+  },
+  {
+    title: 'Honest storage.',
+    body: 'History is stored unencrypted on disk. Turn on FileVault and use Clear History for sensitive copies.',
+  },
+  {
+    title: 'Quiet by default.',
+    body: 'No accounts, no cloud sync, no silent background updates.',
+  },
+];
+---
+
+<section id="privacy" class="py-16 md:py-24">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+    <div class="reveal max-w-3xl">
+      <h2 class="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.035em] text-ink sm:text-5xl lg:text-6xl">
+        It never leaves your Mac.
+      </h2>
+      <p class="mt-5 max-w-[50ch] text-lg leading-relaxed text-ink-soft sm:text-xl">
+        No accounts. No network requests. No telemetry. No background daemons.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-x-10 gap-y-8 border-t border-line pt-8 md:grid-cols-2 lg:grid-cols-3">
+      {
+        facts.map(({ title, body }) => (
+          <div class="reveal">
+            <h3 class="font-display text-base font-bold text-ink">{title}</h3>
+            <p class="mt-1.5 text-ink-soft">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="reveal mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+      <a
+        href={REPO_URL}
+        class="rounded-chip text-ink underline decoration-line underline-offset-4 transition-colors duration-150 ease-out hover:decoration-ink"
+      >
+        View the source
+      </a>
+    </div>
+  </div>
+</section>

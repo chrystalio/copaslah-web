@@ -1,5 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
 
-// https://astro.build/config
-export default defineConfig({});
+const site = process.env.SITE_URL ?? 'https://copaslah.example';
+
+export default defineConfig({
+  site,
+  output: 'static',
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});
