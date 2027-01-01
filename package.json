@@ -12,8 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@fontsource/geist": "^6.0.1",
-    "@fontsource/geist-mono": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/instrument-sans": "^6.0.1",
     "@fontsource/manrope": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
