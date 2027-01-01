@@ -60,11 +60,14 @@ src/
 ├─ assets/
 │  ├─ brand/             App icon, menu bar glyph, light/dark logo lockups
 │  └─ screenshots/       Light/dark popover captures, including search state
-├─ components/           Nav, Hero, Features, HowItWorks, Privacy, Install, FAQ, Footer
+├─ components/           Nav, Hero, Features, HowItWorks, Privacy, Install, FAQ, Footer,
+│                        ButtonLink, Logo, ThemeShot, ThemeToggle
+├─ consts.ts             External URLs and nav anchors
 ├─ layouts/BaseLayout.astro
 ├─ lib/screenshots.ts    Optimized AVIF/WebP/PNG variants
 ├─ pages/index.astro
 ├─ scripts/theme.ts      Theme toggle and persistence
+├─ scripts/menu.ts       Mobile menu close behavior
 └─ styles/global.css     Light/dark design tokens and base styles
 public/                  Favicons, Apple touch icon, Open Graph image
 ```
