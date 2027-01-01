@@ -21,17 +21,17 @@ const steps = [
 <section aria-labelledby="how-it-works-heading" class="border-y border-line bg-paper-sunken">
   <div class="mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-20 lg:px-8">
     <h2 id="how-it-works-heading" class="reveal font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
-      How it works.
+      Copy, summon, paste.
     </h2>
 
-    <ol class="mt-8 grid gap-8 border-t border-line pt-8 md:grid-cols-3 md:gap-0">
+    <ol class="mt-8 grid border-t border-line lg:grid-cols-3">
       {
         steps.map(({ verb, keys, description }, index) => (
           <li
             class:list={[
-              'reveal border-line pt-6 md:border-l md:px-8 md:pt-0',
-              index === 0 && 'border-t-0 pt-0 md:border-l-0 md:pl-0',
-              index === 2 && 'md:pr-0',
+              'reveal border-t border-line pt-6 lg:border-t-0 lg:border-l lg:border-line lg:px-8 lg:py-8',
+              index === 0 && 'border-t-0 pt-0 lg:border-l-0 lg:pl-0',
+              index === steps.length - 1 ? 'pb-0 lg:pr-0' : 'pb-6',
             ]}
           >
             <div class="mb-4 flex flex-wrap items-center gap-1.5" aria-hidden="true">

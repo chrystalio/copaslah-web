@@ -5,66 +5,72 @@ import menubarIcon from '../assets/brand/menubar.png';
 import { heroShots, searchShots } from '../lib/screenshots';
 ---
 
-<section id="features" class="pb-16 md:pb-24">
+<section id="features" aria-labelledby="features-heading" class="pb-16 md:pb-24">
   <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-    <h2 class="reveal max-w-2xl font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
+    <h2 id="features-heading" class="reveal max-w-2xl font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
       Everything you copied, still here.
     </h2>
 
-    <div class="mt-10 grid gap-4 md:grid-cols-12">
-      <article class="reveal card-lift flex flex-col rounded-panel border border-line bg-paper-raised p-5 sm:p-6 md:col-span-7">
-        <h3 class="font-display text-xl font-bold tracking-[-0.01em] text-ink sm:text-2xl">
+    <article class="reveal mt-10">
+      <div class="max-w-3xl">
+        <h3 class="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-3xl">
           Text and images, side by side.
         </h3>
-        <p class="mt-2 max-w-[46ch] text-ink-soft">
-          Screenshots keep their thumbnails and originals. Text stays crisp. Click any entry to copy it back.
+        <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-ink-soft">
+          Screenshots keep their thumbnails and originals, text stays crisp, and clicking any entry copies it back.
         </p>
-        <div class="mt-5 h-48 overflow-hidden rounded-panel border border-line bg-paper sm:h-52">
+      </div>
+      <div class="relative mt-8">
+        <div
+          aria-hidden="true"
+          class="absolute left-1/2 top-0 z-10 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border-l border-t border-line bg-paper-raised"
+        ></div>
+        <div class="overflow-hidden rounded-panel border border-line bg-paper-raised shadow-warm">
           <ThemeShot
             shots={heroShots}
-            alt="Cropped CopasLah popover rows showing saved text entries and image thumbnails."
-            imgClass="block h-full w-full object-cover object-[50%_40%]"
+            alt="CopasLah popover showing saved text entries and image thumbnails."
+            imgClass="block h-72 w-full object-cover object-[50%_35%] sm:h-96 md:h-[28rem]"
           />
         </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="reveal card-lift flex flex-col justify-between rounded-panel border border-line bg-paper-raised p-5 sm:p-6 md:col-span-5">
-        <div>
-          <h3 class="font-display text-xl font-bold tracking-[-0.01em] text-ink sm:text-2xl">
-            Press ⌥⇧V, get it back.
-          </h3>
-          <p class="mt-2 text-ink-soft">
-            Toggle CopasLah from any app, or record your own shortcut from the gear menu.
-          </p>
-        </div>
-        <div class="mt-5 flex flex-wrap items-center gap-2 rounded-chip border border-line bg-paper p-3">
-          <span class="flex items-center gap-1.5" aria-hidden="true">
-            <kbd class="kbd">⌥</kbd>
-            <kbd class="kbd">⇧</kbd>
-            <kbd class="kbd">V</kbd>
+    <div class="reveal mt-12 grid gap-10 border-t border-line pt-10 md:grid-cols-2 md:gap-12">
+      <article class="flex flex-col">
+        <h3 class="font-display text-xl font-bold tracking-[-0.01em] text-ink sm:text-2xl">
+          Press ⌥⇧V, get it back.
+        </h3>
+        <p class="mt-2 max-w-[46ch] text-ink-soft">
+          Toggle CopasLah from any app, or record your own shortcut from the gear menu.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 md:mt-auto md:pb-2">
+          <span class="flex items-center gap-2" aria-hidden="true">
+            <kbd class="kbd size-14 text-3xl">⌥</kbd>
+            <kbd class="kbd size-14 text-3xl">⇧</kbd>
+            <kbd class="kbd size-14 text-3xl">V</kbd>
           </span>
-          <span class="ml-auto flex h-9 items-center gap-2 rounded-chip border border-line bg-paper-raised px-3">
+          <span class="flex items-center gap-2 text-sm text-ink-soft">
             <Image
               src={menubarIcon}
               width={32}
               height={32}
               format="webp"
-              alt="CopasLah menu bar glyph"
+              alt=""
               class="size-4 theme-glyph"
             />
-            <span class="font-mono text-xs text-ink-soft">menu bar</span>
+            <span class="font-sans">or click the menu bar icon</span>
           </span>
         </div>
       </article>
 
-      <article class="reveal card-lift flex flex-col rounded-panel border border-line bg-paper-raised p-5 sm:p-6 md:col-span-5">
+      <article>
         <h3 class="font-display text-xl font-bold tracking-[-0.01em] text-ink sm:text-2xl">
           Search that keeps up.
         </h3>
-        <p class="mt-2 text-ink-soft">
-          Type to filter history instantly. Images step aside while you search text.
+        <p class="mt-2 max-w-[46ch] text-ink-soft">
+          Type to filter history instantly. Image entries are hidden while you search text.
         </p>
-        <div class="mt-5 h-40 overflow-hidden rounded-panel border border-line bg-paper sm:h-44">
+        <div class="mt-5 h-44 overflow-hidden rounded-panel border border-line bg-paper">
           <ThemeShot
             shots={searchShots}
             alt="Cropped CopasLah popover showing a text search filtered to two matching entries."
@@ -72,24 +78,25 @@ import { heroShots, searchShots } from '../lib/screenshots';
           />
         </div>
       </article>
+    </div>
 
-      <article class="reveal card-lift flex flex-col justify-center rounded-panel border border-line bg-paper-raised p-5 sm:p-6 md:col-span-4">
-        <h3 class="font-display text-xl font-bold tracking-[-0.01em] text-ink sm:text-2xl">
+    <div class="reveal mt-12 grid gap-8 border-t border-line pt-8 md:grid-cols-2 md:gap-12">
+      <div>
+        <h3 class="font-display text-lg font-bold tracking-[-0.01em] text-ink">
           Made to disappear.
         </h3>
-        <p class="mt-2 text-ink-soft">
-          Lives only in the menu bar. No Dock icon, no extra window, no ceremony.
+        <p class="mt-1.5 max-w-[46ch] text-ink-soft">
+          CopasLah lives only in the menu bar. It has no Dock icon and no extra window.
         </p>
-      </article>
-
-      <article class="reveal card-lift flex flex-col justify-center rounded-panel border border-line bg-paper-raised p-5 sm:p-6 md:col-span-3">
-        <h3 class="font-display text-xl font-bold tracking-[-0.01em] text-ink sm:text-2xl">
+      </div>
+      <div>
+        <h3 class="font-display text-lg font-bold tracking-[-0.01em] text-ink">
           Yours to tune.
         </h3>
-        <p class="mt-2 text-ink-soft">
+        <p class="mt-1.5 max-w-[46ch] text-ink-soft">
           History limit up to 500 items, Launch at Login, and a 200 MB cap for images.
         </p>
-      </article>
+      </div>
     </div>
   </div>
 </section>
