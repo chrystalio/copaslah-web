@@ -17,10 +17,13 @@ const links = [
       <p class="text-sm text-ink-soft">Made for macOS. Everything stays on your Mac.</p>
     </div>
 
-    <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-soft">
       {
         links.map(({ label, href }) => (
-          <a href={href} class="link-underline rounded-chip transition-colors duration-150 ease-out hover:text-ink">
+          <a
+            href={href}
+            class="link-underline inline-flex min-h-11 items-center rounded-chip transition-colors duration-150 ease-out hover:text-ink active:text-ink"
+          >
             {label}
           </a>
         ))

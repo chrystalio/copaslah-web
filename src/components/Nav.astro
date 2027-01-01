@@ -5,16 +5,23 @@ import ThemeToggle from './ThemeToggle.astro';
 import { DOWNLOAD_URL, NAV_LINKS } from '../consts';
 ---
 
-<header class="sticky top-0 z-50 h-16 border-b border-line bg-paper/85 backdrop-blur md:h-[72px]">
+<header class="sticky top-0 z-50 h-16 border-b border-line bg-paper md:h-[72px]">
   <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
-    <a href="#top" class="inline-flex shrink-0 items-center rounded-chip transition-opacity duration-150 ease-out hover:opacity-80" aria-label="CopasLah home">
-      <Logo class="h-7 w-auto md:h-8" />
+    <a
+      href="#top"
+      class="inline-flex min-h-11 min-w-0 shrink items-center rounded-chip transition-opacity duration-150 ease-out hover:opacity-80 active:opacity-70"
+      aria-label="CopasLah home"
+    >
+      <Logo class="h-7 w-auto max-w-full md:h-8" />
     </a>
 
     <nav aria-label="Primary" class="hidden items-center gap-7 text-sm text-ink-soft md:flex">
       {
         NAV_LINKS.map(({ label, href }) => (
-          <a href={href} class="link-underline transition-colors duration-150 ease-out hover:text-ink">
+          <a
+            href={href}
+            class="link-underline inline-flex min-h-11 items-center transition-colors duration-150 ease-out hover:text-ink active:text-ink"
+          >
             {label}
           </a>
         ))
@@ -23,31 +30,31 @@ import { DOWNLOAD_URL, NAV_LINKS } from '../consts';
 
     <div class="hidden items-center gap-2 md:flex">
       <ThemeToggle />
-      <ButtonLink href={DOWNLOAD_URL} icon="apple" class="px-4 py-2">Download for Mac</ButtonLink>
+      <ButtonLink href={DOWNLOAD_URL} icon="apple" size="sm">Download for Mac</ButtonLink>
     </div>
 
     <div class="flex items-center gap-2 md:hidden">
       <ThemeToggle />
-      <nav aria-label="Mobile">
+      <nav aria-label="Mobile menu">
         <details class="relative">
-          <summary class="inline-flex cursor-pointer items-center rounded-pill border border-line px-4 py-2 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:bg-paper-sunken">
+          <summary class="inline-flex min-h-11 items-center rounded-pill border border-control px-4 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:border-ink-soft hover:bg-paper-sunken active:bg-paper-sunken">
             Menu
           </summary>
-          <div class="menu-panel absolute right-0 top-[calc(100%+0.6rem)] w-60 rounded-panel border border-line bg-paper-raised p-2 shadow-warm">
-            <div class="flex flex-col">
+          <div class="menu-panel absolute right-0 top-[calc(100%+0.6rem)] max-h-[calc(100dvh-5rem)] w-[min(15rem,calc(100vw-2.5rem))] overflow-y-auto rounded-panel border border-line bg-paper-raised p-2 shadow-warm">
+            <div class="flex flex-col gap-1">
               {
                 NAV_LINKS.map(({ label, href }) => (
                   <a
                     href={href}
-                    class="rounded-chip px-3 py-2 text-sm text-ink-soft transition-colors duration-150 ease-out hover:bg-paper-sunken hover:text-ink"
+                    class="flex min-h-11 items-center rounded-chip px-3 text-sm text-ink-soft transition-colors duration-150 ease-out hover:bg-paper-sunken hover:text-ink active:bg-paper-sunken active:text-ink"
                   >
                     {label}
                   </a>
                 ))
               }
             </div>
-            <div class="mt-2 border-t border-line p-2 pt-3">
-              <ButtonLink href={DOWNLOAD_URL} icon="apple" class="w-full px-4 py-2">Download for Mac</ButtonLink>
+            <div class="mt-1 border-t border-line p-2 pt-3">
+              <ButtonLink href={DOWNLOAD_URL} icon="apple" class="w-full">Download for Mac</ButtonLink>
             </div>
           </div>
         </details>

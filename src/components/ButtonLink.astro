@@ -2,20 +2,23 @@
 interface Props {
   href: string;
   variant?: 'primary' | 'secondary';
+  size?: 'md' | 'sm';
   icon?: 'apple' | 'github';
   class?: string;
 }
 
-const { href, variant = 'primary', icon, class: className = '' } = Astro.props;
+const { href, variant = 'primary', size = 'md', icon, class: className = '' } = Astro.props;
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 font-sans text-sm font-medium transition-[background-color,color,border-color,transform] duration-150 ease-out hover:-translate-y-0.5 active:translate-y-px';
+  'lift inline-flex min-h-11 items-center justify-center gap-2 rounded-pill font-sans text-sm font-medium transition-[background-color,color,border-color,transform] duration-150 ease-out';
+const sizing = size === 'sm' ? 'px-4' : 'px-5';
 const styles =
   variant === 'primary'
-    ? 'bg-coral text-on-coral hover:bg-coral-pressed'
-    : 'border border-line text-ink hover:bg-paper-sunken';
+    ? 'bg-coral text-on-coral active:bg-coral-pressed'
+    : 'border border-control text-ink hover:border-ink-soft hover:bg-paper-sunken active:bg-paper-sunken';
+const classes = `${base} ${sizing} ${styles} ${className}`;
 ---
 
-<a href={href} class={`${base} ${styles} ${className}`}>
+<a href={href} class={classes}>
   {
     icon === 'apple' && (
       <svg
