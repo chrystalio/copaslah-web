@@ -69,9 +69,16 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <link rel="preload" as="image" href={heroShots.dark.avif} media="(prefers-color-scheme: dark)" type="image/avif" />
   </head>
   <body>
+    <a
+      href="#top"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-chip focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
+    >
+      Skip to content
+    </a>
     <slot />
     <script>
       import '../scripts/theme';
+      import '../scripts/menu';
     </script>
   </body>
 </html>
