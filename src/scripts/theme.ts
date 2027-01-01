@@ -70,3 +70,5 @@ mediaQuery.addEventListener('change', () => {
     applyTheme(systemTheme());
   }
 });
+
+root.classList.add('theme-ready');
