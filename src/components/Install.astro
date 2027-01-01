@@ -6,29 +6,29 @@ import menubarIcon from '../assets/brand/menubar.png';
 import { DOWNLOAD_URL, RELEASES_URL } from '../consts';
 ---
 
-<section id="install" class="pb-16 md:pb-24">
+<section id="install" aria-labelledby="install-heading" class="pb-16 md:pb-24">
   <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
     <div class="reveal grid gap-10 rounded-panel border border-line bg-paper-raised p-6 sm:p-8 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-12 lg:p-12">
       <div>
-        <h2 class="font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
+        <h2 id="install-heading" class="font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
           Install in a minute.
         </h2>
 
         <ol class="mt-6 space-y-4">
           <li class="flex gap-3">
-            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill border border-line font-mono text-xs text-ink-soft">
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-chip border border-line font-sans text-xs text-ink-soft" aria-hidden="true">
               1
             </span>
             <p class="text-ink-soft">Download the latest DMG from GitHub Releases.</p>
           </li>
           <li class="flex gap-3">
-            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill border border-line font-mono text-xs text-ink-soft">
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-chip border border-line font-sans text-xs text-ink-soft" aria-hidden="true">
               2
             </span>
             <p class="text-ink-soft">Drag CopasLah into Applications.</p>
           </li>
           <li class="flex gap-3">
-            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill border border-line font-mono text-xs text-ink-soft">
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-chip border border-line font-sans text-xs text-ink-soft" aria-hidden="true">
               3
             </span>
             <p class="text-ink-soft">
@@ -63,10 +63,10 @@ import { DOWNLOAD_URL, RELEASES_URL } from '../consts';
             width={32}
             height={32}
             format="webp"
-            alt="CopasLah menu bar glyph"
+            alt=""
             class="size-4 theme-glyph"
           />
-          <span class="font-mono text-xs text-ink-soft">Menu bar</span>
+          <span class="font-sans text-xs text-ink-soft">Menu bar</span>
         </div>
       </div>
     </div>

@@ -37,11 +37,11 @@ const faqs = [
       {
         faqs.map(({ question, answer }) => (
           <details class="border-b border-line">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 py-5 font-display text-lg font-bold text-ink transition-colors duration-150 ease-out hover:text-ink-soft">
+            <summary class="flex min-h-11 -mx-3 items-center justify-between gap-4 rounded-chip px-3 py-5 font-display text-lg font-bold text-ink transition-colors duration-150 ease-out hover:bg-paper-sunken active:bg-paper-sunken">
               <span>{question}</span>
               <span
                 aria-hidden="true"
-                class="faq-plus inline-flex size-6 shrink-0 items-center justify-center font-sans text-xl font-light leading-none text-ink-soft transition-transform duration-200 ease-out"
+                class="faq-plus inline-flex size-6 shrink-0 items-center justify-center font-sans text-xl font-light leading-none text-ink-soft transition-transform duration-[180ms] ease-out"
               >
                 +
               </span>
