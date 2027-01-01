@@ -15,7 +15,7 @@ interface Props {
 const title = Astro.props.title ?? 'CopasLah: Local macOS Clipboard Manager';
 const description =
   Astro.props.description ??
-  'A tiny, 100% local clipboard manager for macOS. Searchable text and image history, one shortcut away. Free and open source.';
+  'CopasLah is a local clipboard manager for macOS with searchable text and image history, opened with ⌥⇧V. Free and open source.';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
 ---
@@ -60,11 +60,12 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CopasLah logo on a warm paper background." />
+    <meta property="og:image:alt" content="CopasLah logo and its Just copy, lah. tagline on a cream background." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="CopasLah logo and its Just copy, lah. tagline on a cream background." />
     <link rel="preload" as="image" href={heroShots.light.avif} media="(prefers-color-scheme: light)" type="image/avif" />
     <link rel="preload" as="image" href={heroShots.dark.avif} media="(prefers-color-scheme: dark)" type="image/avif" />
   </head>

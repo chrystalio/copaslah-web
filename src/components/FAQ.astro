@@ -6,31 +6,31 @@ const faqs = [
   },
   {
     question: 'Does it send anything anywhere?',
-    answer: 'No. There are no network requests, no telemetry, and no accounts. Your clipboard history stays on your Mac.',
+    answer: 'No. CopasLah never connects to the network, so your clipboard history stays on your Mac.',
   },
   {
     question: 'What about passwords I copy?',
-    answer: 'They are skipped. CopasLah respects privacy pasteboard markers and ignores concealed and transient entries from password managers.',
+    answer: 'CopasLah skips them. It respects privacy pasteboard markers and ignores concealed and transient entries from password managers.',
   },
   {
     question: 'Where is my history stored?',
-    answer: 'Inside the app sandbox container on your Mac. It is stored unencrypted on disk, so turn on FileVault and use Clear History for sensitive copies. It never syncs to a server.',
+    answer: 'In the app sandbox container on your Mac. CopasLah stores it unencrypted on disk, so turn on FileVault and use Clear History for sensitive copies. It never syncs to a server.',
   },
   {
     question: 'Can I tune it to how I work?',
-    answer: 'Yes. Choose a history limit up to 500 items, turn on Launch at Login, and record your own global shortcut from the gear menu. The default ⌥⇧V is ready out of the box.',
+    answer: 'Yes. Choose a history limit up to 500 items, turn on Launch at Login, and record your own global shortcut from the gear menu. The default shortcut is ⌥⇧V.',
   },
   {
     question: 'Which Macs are supported?',
-    answer: 'macOS 14 (Sonoma) or later on Apple Silicon. Free, open source, and installed from a single DMG.',
+    answer: 'macOS 14 (Sonoma) or later on Apple Silicon. There is no Intel build.',
   },
 ];
 ---
 
-<section id="faq" class="border-t border-line py-16 md:py-24">
+<section id="faq" aria-labelledby="faq-heading" class="border-t border-line py-16 md:py-24">
   <div class="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
-    <h2 class="reveal font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
-      Questions, answered.
+    <h2 id="faq-heading" class="reveal font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
+      FAQ
     </h2>
 
     <div class="reveal mt-8 border-t border-line">
